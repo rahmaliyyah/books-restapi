@@ -85,7 +85,7 @@ Base URL: `http://127.0.0.1:8000`
 
 ## Endpoint Usage
 
-### 1. GET `/api/books` — Get All Books
+### 1. GET `/api/books` - Get All Books
 
 Retrieve a list of all books.
 
@@ -111,7 +111,7 @@ GET http://127.0.0.1:8000/api/books
 
 ---
 
-### 2. POST `/api/books` — Add a New Book
+### 2. POST `/api/books` - Add a New Book
 
 Create a new book record.
 
@@ -146,7 +146,7 @@ Content-Type: application/json
 
 ---
 
-### 3. GET `/api/books/{id}` — Get Book by ID
+### 3. GET `/api/books/{id}` - Get Book by ID
 
 Retrieve a single book by its ID.
 
@@ -177,7 +177,7 @@ GET http://127.0.0.1:8000/api/books/1
 
 ---
 
-### 4. PUT `/api/books/{id}` — Update Book by ID
+### 4. PUT `/api/books/{id}` - Update Book by ID
 
 Update an existing book record.
 
@@ -219,7 +219,7 @@ Content-Type: application/json
 
 ---
 
-### 5. DELETE `/api/books/{id}` — Delete Book by ID
+### 5. DELETE `/api/books/{id}` - Delete Book by ID
 
 Delete a book record by its ID.
 
