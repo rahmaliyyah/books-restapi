@@ -1,59 +1,246 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Books REST API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Book Management REST API built with Laravel & MySQL. Features full CRUD operations across 5 endpoints using API Resource Controllers and Eloquent ORM. Built as an assignment for the Advanced Web Application Development course.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tech Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Framework:** Laravel
+- **Database:** MySQL
+- **Tools:** Postman (API Testing)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/books-restapi.git
+   cd books-restapi
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Install dependencies**
+   ```bash
+   composer install
+   ```
 
-## Laravel Sponsors
+3. **Copy `.env` file**
+   ```bash
+   cp .env.example .env
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Configure database** in `.env`
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=books_restapi
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-### Premium Partners
+5. **Generate app key**
+   ```bash
+   php artisan key:generate
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. **Run migration**
+   ```bash
+   php artisan migrate
+   ```
 
-## Contributing
+7. **Start the server**
+   ```bash
+   php artisan serve
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Book Table and Attribute
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Field       | Type    | Description          |
+|-------------|---------|----------------------|
+| `id`        | integer | Auto-increment       |
+| `title`     | string  | Title of the book    |
+| `author`    | string  | Author of the book   |
+| `publisher` | string  | Publisher name       |
+| `year`      | year    | Publication year     |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## API Endpoints
 
-## License
+Base URL: `http://127.0.0.1:8000`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Method   | Endpoint           | Description        |
+|----------|--------------------|--------------------|
+| `GET`    | `/api/books`       | Get all books      |
+| `POST`   | `/api/books`       | Add a new book     |
+| `GET`    | `/api/books/{id}`  | Get book by ID     |
+| `PUT`    | `/api/books/{id}`  | Update book by ID  |
+| `DELETE` | `/api/books/{id}`  | Delete book by ID  |
+
+---
+
+## Endpoint Usage
+
+### 1. GET `/api/books` — Get All Books
+
+Retrieve a list of all books.
+
+**Request:**
+```
+GET http://127.0.0.1:8000/api/books
+```
+
+**Response `200 OK`:**
+```json
+[
+    {
+        "id": 1,
+        "title": "Penance",
+        "author": "Kanae Minato",
+        "publisher": "Gramedia",
+        "year": 2026,
+        "created_at": "2026-03-15T00:00:00.000000Z",
+        "updated_at": "2026-03-15T00:00:00.000000Z"
+    }
+]
+```
+
+---
+
+### 2. POST `/api/books` — Add a New Book
+
+Create a new book record.
+
+**Request:**
+```
+POST http://127.0.0.1:8000/api/books
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+    "title": "Absolute Justice",
+    "author": "Akiyoshi Rikako",
+    "publisher": "Gramedia",
+    "year": 2024
+}
+```
+
+**Response `201 Created`:**
+```json
+{
+    "id": 2,
+    "title": "Absolute Justice",
+    "author": "Akiyoshi Rikako",
+    "publisher": "Gramedia",
+    "year": 2024,
+    "created_at": "2026-03-15T00:00:00.000000Z",
+    "updated_at": "2026-03-15T00:00:00.000000Z"
+}
+```
+
+---
+
+### 3. GET `/api/books/{id}` — Get Book by ID
+
+Retrieve a single book by its ID.
+
+**Request:**
+```
+GET http://127.0.0.1:8000/api/books/1
+```
+
+**Response `200 OK`:**
+```json
+{
+      "id": 1,
+        "title": "Penance",
+        "author": "Kanae Minato",
+        "publisher": "Gramedia",
+        "year": 2026,
+        "created_at": "2026-03-15T00:00:00.000000Z",
+        "updated_at": "2026-03-15T00:00:00.000000Z"
+}
+```
+
+**Response `404 Not Found`:**
+```json
+{
+    "message": "Book not found"
+}
+```
+
+---
+
+### 4. PUT `/api/books/{id}` — Update Book by ID
+
+Update an existing book record.
+
+**Request:**
+```
+PUT http://127.0.0.1:8000/api/books/1
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+    "title": "Holy Mother",
+    "author": "Akiyoshi Rikako",
+    "publisher": "Gramedia",
+    "year": 2025
+}
+```
+
+**Response `200 OK`:**
+```json
+{
+    "id": 1,
+    "title": "Holy Mother",
+    "author": "",
+    "publisher": "Gramedia",
+    "year": 2025,
+    "created_at": "2026-03-15T00:00:00.000000Z",
+    "updated_at": "2026-03-15T00:00:00.000000Z"
+}
+```
+
+**Response `404 Not Found`:**
+```json
+{
+    "message": "Book not found"
+}
+```
+
+---
+
+### 5. DELETE `/api/books/{id}` — Delete Book by ID
+
+Delete a book record by its ID.
+
+**Request:**
+```
+DELETE http://127.0.0.1:8000/api/books/1
+```
+
+**Response `200 OK`:**
+```json
+{
+    "message": "Book deleted successfully"
+}
+```
+
+**Response `404 Not Found`:**
+```json
+{
+    "message": "Book not found"
+}
+```
+
+---
+
